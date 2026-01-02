@@ -33,10 +33,10 @@ Allegory: Chemist A (Mod A) adds something wrong to a concoction, to which Chemi
 Yes. It can happen that Mod A only calls a script only if Mod B is also installed for compatibility. If something changed, because of either a game update or a mod update, then it can happen that this causes an exception and one, both or none of these mods are mentioned in the call stack.
 
 ## 7. If the bottom-most mod is above a lot of rows not belonging to a mod, is it then equally as likely to be broken?
-Assuming that some part of TS4's scripts aren't broken (has happened before), then yes, it often is. Though, you may want to look at the script file paths, if they are all over the place and have like 10+ below the mod row, then it may be less likely.
+Assuming that some part of TS4's scripts aren't broken (has happened before), then yes, it often is. Though, you may want to look at the script file paths, if they are all over the place and have like 15+ below the mod row, then it may be less likely.
 
 ## 8. What if between rows belonging to mods are a lot of rows with base game script rows?
-Same as with question Nr. 7.
+Similar case to 7. Unless there are 15+ scripts between them this often will not mean much and you should treat them as basically being next to each other.
 
 ## 9. Can the cause of the exception also be a script mod that isn't mentioned in the call stack?
 
