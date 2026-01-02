@@ -1,0 +1,49 @@
+## 1. How do I generally use LE Formatter?
+I'd describe it in the following steps.
+1. Manually open your LE files or let the program automatically open them for you.
+2. Look at your first LE.
+3. Specifically look at the call stack. The call stack shows what scripts were hierarchically called at the time of the exception. The bottom-most row in call stack happened the closest to the exception, while the top-most row happened the furthest away. Look at what mods are mentioned in the Origin column, if the Origin column contains "Unknown" also take a glance at the script file column next to it and see if the path therein mentions any mods. Keep in mind what mods are closest to the exception.
+4. Maybe take a glance at the in-game exception message and script exception message at the top and bottom of the LE. They can occasionally contain good information.
+5. Go to the next opened LE and repeat the process until there are none left.
+
+With that you should generally be able to make educated guesses as to which mods may be responsible for your LEs.
+
+## 2. When will using LE Formatter be helpful and when will I still have to do the 50/50 method?
+Generally, the best case for LE Formatter being helpful is if you updated your game and then almost immediatly get LEs. This is because these LEs caused by game updates often very directly show that a mod is broken. As for non-game-update LEs that are caused by general script exceptions, LE Formatter can still be helpful, though at times it may not be just because of the way software works. Some of these cases are described further below.
+
+Problems with CC (or .package files generally) may also manifest as LEs. In that case the in-game exception message and the script exception message at the top and bottom may actually be more useful to look at. Though they may also not be often not very useful if you don't know some technicalities about modding.
+
+Also, it should also be stated that LE Formatter is quite dumb compared to something like Better Exceptions (BE). As BE is able to provide quite good analytics as to what mod might exactly be broken. If you however only have LE Formatter, you may still be a lot faster at fixing your problem.
+
+## 3. What if the LE call stack doesn't mention any mod?
+
+In this case, first check other LE files you may also have (and MCCC's exception log if you have MCCC installed), as it could be because of a cascade of exceptions.
+
+## 4. What if the Origin is "Unknown"?
+These rows contain script file paths that the program was not able to index and are either from:
+1. A script that is dynamically created at runtime by a mod or the game
+2. A script mod that you don't have installed (Usually should only happen if you remove a mod while the program is running)
+
+## 5. How likely is it that the bottom-most mod in the call stack rows is the cause?
+It is at least a good first indicator. It may however still not be the bottom-most mod, the 2nd most or even the 3rd most mentioned in the call stack, it just gives you an overview of how close certain mods are hierarchically to the exception when it happened, with the highest-most being the least likely to be the actual cause.
+
+Allegory: Chemist A (Mod A) adds something wrong to a concoction, to which Chemist B (Mod B) then adds onto and it explodes (causes an exception). While Chemist B (Mod B) is the direct cause (bottom-most in the call stack), it is ultimately Chemist A's (Mod A's) fault. 
+
+## 6. Can it happen that an exception is actually caused by Mod A, but only if Mod B is installed?
+Yes. It can happen that Mod A only calls a script only if Mod B is also installed for compatibility. If something changed, because of either a game update or a mod update, then it can happen that this causes an exception and one, both or none of these mods are mentioned in the call stack.
+
+## 7. If the bottom-most mod is above a lot of rows not belonging to a mod, is it then equally as likely to be broken?
+Assuming that some part of TS4's scripts aren't broken (has happened before), then yes, it often is. Though, you may want to look at the script file paths, if they are all over the place and have like 10+ below the mod row, then it may be less likely.
+
+## 8. What if between rows belonging to mods are a lot of rows with base game script rows?
+Same as with question Nr. 7.
+
+## 9. Can the cause of the exception also be a script mod that isn't mentioned in the call stack?
+
+**Yes**. If a script mod creates something like a callback (basically a piece of code that only gets run later) that causes an exception or e.g. a script mod is done with (mis)handling some data and that data only later causes an exception, then it will not be mentioned in the call stack. In this case a 50/50 will still have to be done.
+
+Allegory: Worker A (Mod A) finishes his shift and goes home (out of the call stack), but misplaces the tools (mishandles some data). Worker B (Mod B) then wants to start his shift, but cannot work as he can't find the tools (can't work with the data given). As such only Worker B (Mod B) will be seen as responsible (be seen in the call stack).
+
+## 10. What do I have to keep in mind when trying to fix non-game-update LEs?
+
+While you should generally also look at the in-game exception message and script exception message, take special attention to them in this case. They may not always be useful, especially without modding knowledge, but can sometimes contain what may actually give you a clue. Looking at the script call column of the call stack can very rarely also be useful, though not often.
