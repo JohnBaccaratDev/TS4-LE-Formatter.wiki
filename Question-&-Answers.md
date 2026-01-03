@@ -13,7 +13,7 @@ Generally, the best case for LE Formatter being helpful is if you updated your g
 
 Problems with CC (or .package files generally) may also manifest as LEs. In that case the in-game exception message and the script exception message at the top and bottom may actually be more useful to look at. Though they may also not be often not very useful if you don't know some technicalities about modding.
 
-Also, it should also be stated that LE Formatter is quite dumb compared to something like Better Exceptions (BE). As BE is able to provide quite good analytics as to what mod might exactly be broken. If you however only have LE Formatter, you may still be a lot faster at fixing your problem.
+Also, it should also be stated that LE Formatter is quite dumb compared to something like Better Exceptions (BE) as it lets the user do the analysis instead of the program. BE is able to provide a quite good analysis as to what mod might exactly be broken. If however BE doesn't generate a report, as was the case for a lot of people with the late August 2025 game patch, then you will probably be a lot faster in finding problems with LE Formatter compared to immediatly doing the 50/50 method.
 
 ## 3. What if the LE call stack doesn't mention any mod?
 
