@@ -23,6 +23,7 @@ In this case, first check other LE files you may also have (and MCCC's exception
 These rows contain script file paths that the program was not able to index and are either from:
 1. A script that is dynamically created at runtime by a mod or the game
 2. A script mod that you don't have installed (Usually should only happen if you remove a mod while the program is running)
+You can take a look at the specific row's script path to get a clue as to what mod it might be from. 
 
 ## 5. How likely is it that the bottom-most mod in the call stack rows is the cause?
 It is at least a good first indicator. It may however still not be the bottom-most mod, the 2nd most or even the 3rd most mentioned in the call stack, it just gives you an overview of how close certain mods are hierarchically to the exception when it happened, with the highest-most being the least likely to be the actual cause.
@@ -44,6 +45,9 @@ Similar case to 7. Unless there are 15+ scripts between them this often will not
 
 Allegory: Worker A (Mod A) finishes his shift and goes home (out of the call stack), but misplaces the tools (mishandles some data). Worker B (Mod B) then wants to start his shift, but cannot work as he can't find the tools (can't work with the data given). As such only Worker B (Mod B) will be seen as responsible (be seen in the call stack).
 
-## 10. What do I have to keep in mind when trying to fix non-game-update LEs?
+## 10. What I deleted a mod, but still get LEs?
+Well, first off, you shouldn't get any more mentions of that mod in your LEs. Otherwise you won't actually have removed the mod.
+Secondly, it depends on what LEs you're then getting. If its basically the same LE with maybe just not the removed mod mentioned, then it may be that you removed the wrong mod. (Though perhaps keep it removed until you figures it out what it actually is.) If its a completely different LE then it can also be that there is also a second mod (or even more) that are currently causing LEs.
 
+## 11. What do I have to keep in mind when trying to fix non-game-update LEs?
 While you should generally also look at the in-game exception message and script exception message, take special attention to them in this case. They may not always be useful, especially without modding knowledge, but can sometimes contain what may actually give you a clue. Looking at the script call column of the call stack can very rarely also be useful, though not often.
