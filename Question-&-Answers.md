@@ -22,7 +22,7 @@ In this case, first check other LE files you may also have (and MCCC's exception
 ## 4. What if the Origin is "Unknown"?
 These rows contain script file paths that the program was not able to index and are either from:
 1. A script that is dynamically created at runtime by a mod or the game
-2. A script mod that you don't have installed (Usually should only happen if you remove a mod while the program is running)
+2. A script mod that you don't have installed (or just removed from a still open LE)
 You can take a look at the specific row's script path to get a clue as to what mod it might be from. 
 
 ## 5. How likely is it that the bottom-most mod in the call stack rows is the cause?
