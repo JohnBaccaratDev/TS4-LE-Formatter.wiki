@@ -45,7 +45,7 @@ Similar case to 7. Unless there are 15+ scripts between them this often will not
 
 Allegory: Worker A (Mod A) finishes his shift and goes home (out of the call stack), but misplaces the tools (mishandles some data). Worker B (Mod B) then wants to start his shift, but cannot work as he can't find the tools (can't work with the data given). As such only Worker B (Mod B) will be seen as responsible (be seen in the call stack).
 
-## 10. What I deleted a mod, but still get LEs?
+## 10. What if I deleted a mod, but still get LEs?
 Well, first off, you shouldn't get any more mentions of that mod in your LEs. Otherwise you won't actually have removed the mod.
 Secondly, it depends on what LEs you're then getting. If its basically the same LE with maybe just not the removed mod mentioned, then it may be that you removed the wrong mod. (Though perhaps keep it removed until you figures it out what it actually is.) If its a completely different LE then it can also be that there is also a second mod (or even more) that are currently causing LEs.
 
