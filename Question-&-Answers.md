@@ -41,7 +41,7 @@ Similar case to 7. Unless there are 15+ scripts between them this often will not
 
 ## 9. Can the cause of the exception also be a script mod that isn't mentioned in the call stack?
 
-**Yes!** If a script mod creates something like a callback (basically a piece of code that only gets run later) that causes an exception or e.g. a script mod is done with (mis)handling some data and that data only later causes an exception, then it will not be mentioned in the call stack. In this case a 50/50 will still have to be done.
+**Yes!** If a script mod creates/calls some asynchronous code, like a callback (basically a piece of code that only gets run later), that causes an exception or e.g. a script mod is done with (mis)handling some data and that data only later causes an exception, then it will not be mentioned in the call stack. In this case a 50/50 will still have to be done.
 
 Allegory: Worker A (Mod A) finishes his shift and goes home (out of the call stack), but misplaces the tools (mishandles some data). Worker B (Mod B) then wants to start his shift, but cannot work as he can't find the tools (can't work with the data given). As such only Worker B (Mod B) will be seen as responsible (be seen in the call stack).
 
