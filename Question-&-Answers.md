@@ -19,7 +19,7 @@ Also, it should also be stated that LE Formatter is quite dumb compared to somet
 
 In this case, first check other LE files you may also have (and MCCC's exception log if you have MCCC installed), as it could be because of a cascade of exceptions.
 
-## 4. What if the Origin is "Unknown"?
+## 4. What if the Origin of a script in the call stack is "Unknown"?
 These rows contain script file paths that the program was not able to index and are either from:
 1. A script that is dynamically created at runtime by a mod or the game
 2. A script mod that you don't have installed (or just removed from a still open LE)
