@@ -51,7 +51,7 @@ Well, first off, you shouldn't get any more mentions of that mod in your LEs. Ot
 Secondly, it depends on what LEs you're then getting. If its basically the same LE with maybe just not the removed mod mentioned, then it may be that you removed the wrong mod. (Though perhaps keep it removed until you figures it out what it actually is.) If its a completely different LE then it can also be that there is also a second mod (or even more) that are currently causing LEs.
 
 ## 11. Can it also be that I'm actually missing a mod when I get a lastException?
-Yes. Though it can also just be that a game update removed/renamed some script.
+Yes. Though it can also be that a game update removed/renamed some script that a script mod needs.
 
 For that one you may have to pay more attention to the in-game and script exception messages. This can manifest as something along the lines of "missing module" or "ModuleNotFoundError" and look at what module it names.
 Specifically, if it is a WW module, make sure that you don't have both Wonderful and Wicked installed. As having both installed makes it throw those exceptions.
