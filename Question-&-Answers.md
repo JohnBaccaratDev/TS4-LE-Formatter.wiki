@@ -41,13 +41,20 @@ Similar case to 7. Unless there are 15+ scripts between them this often will not
 
 ## 9. Can the cause of the exception also be a script mod that isn't mentioned in the call stack?
 
-**Yes**. If a script mod creates something like a callback (basically a piece of code that only gets run later) that causes an exception or e.g. a script mod is done with (mis)handling some data and that data only later causes an exception, then it will not be mentioned in the call stack. In this case a 50/50 will still have to be done.
+**Yes!** If a script mod creates something like a callback (basically a piece of code that only gets run later) that causes an exception or e.g. a script mod is done with (mis)handling some data and that data only later causes an exception, then it will not be mentioned in the call stack. In this case a 50/50 will still have to be done.
 
 Allegory: Worker A (Mod A) finishes his shift and goes home (out of the call stack), but misplaces the tools (mishandles some data). Worker B (Mod B) then wants to start his shift, but cannot work as he can't find the tools (can't work with the data given). As such only Worker B (Mod B) will be seen as responsible (be seen in the call stack).
 
 ## 10. What if I deleted a mod, but still get LEs?
 Well, first off, you shouldn't get any more mentions of that mod in your LEs. Otherwise you won't actually have removed the mod.
+
 Secondly, it depends on what LEs you're then getting. If its basically the same LE with maybe just not the removed mod mentioned, then it may be that you removed the wrong mod. (Though perhaps keep it removed until you figures it out what it actually is.) If its a completely different LE then it can also be that there is also a second mod (or even more) that are currently causing LEs.
 
-## 11. What do I have to keep in mind when trying to fix non-game-update LEs?
+## 11. Can it also be that I'm actually missing a mod when I get a lastException?
+Yes. Though it can also just be that a game update removed/renamed some script.
+
+For that one you may have to pay more attention to the in-game and script exception messages. This can manifest as something along the lines of "missing module" or "ModuleNotFoundError" and look at what module it names.
+Specifically, if it is a WW module, make sure that you don't have both Wonderful and Wicked installed. As having both installed makes it throw those exceptions.
+
+## 12. What do I have to keep in mind when trying to fix non-game-update LEs?
 While you should generally also look at the in-game exception message and script exception message, take special attention to them in this case. They may not always be useful, especially without modding knowledge, but can sometimes contain what may actually give you a clue. Looking at the script call column of the call stack can very rarely also be useful, though not often.
