@@ -2,8 +2,8 @@
 I'd describe it in the following steps.
 1. Manually open your LE files or let the program automatically open them for you.
 2. Look at your first LE.
-3. Specifically look at the call stack. The call stack shows what scripts were hierarchically called at the time of the exception. The bottom-most row in call stack happened the closest to the exception, while the top-most row happened the furthest away. Look at what mods are mentioned in the Origin column, if the Origin column contains "Unknown" also take a glance at the script file column next to it and see if the path therein mentions any mods. Keep in mind what mods are closest to the exception.
-4. Maybe take a glance at the in-game exception message and script exception message at the top and bottom of the LE. They can occasionally contain good information.
+3. Take a glance at the in-game exception message and script exception message at the top and bottom of the LE. They can occasionally contain good information.
+4. Look at the call stack. The call stack shows what scripts were hierarchically called at the time of the exception. (So, basically the top most script calling the one below it to do something and so forth) The bottom-most row in call stack happened the closest to the exception, while the top-most row happened the furthest away. As such you can _generally_ assume that a mod closer to the bottom is more likely to be the one responsible for your LE. Look at what mods are mentioned in the Origin column, if the Origin column contains "Unknown" also take a glance at the script file column next to it and see if the path therein mentions any mods. Keep in mind what mods are closest to the exception.
 5. Go to the next opened LE and repeat the process until there are none left.
 
 With that you should generally be able to make educated guesses as to which mods may be responsible for your LEs.
